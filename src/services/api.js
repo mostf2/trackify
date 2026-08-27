@@ -3,7 +3,7 @@
  * Connects seamlessly to the backend API (/api or custom configured backend).
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE = 'http://localhost:8082/api'|| '/api';
 
 async function request(path, options = {}) {
   const url = `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
