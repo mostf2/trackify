@@ -15,15 +15,11 @@ function useClock() {
 }
 
 export default function Topbar() {
-  const { theme, toggleTheme, fullscreen, toggleFullscreen } = useApp();
+  const { theme, toggleTheme, fullscreen, toggleFullscreen, backendConnected } = useApp();
   const now = useClock();
-  const [status, setStatus] = useState('CONNECTING');
   const [addOpen, setAddOpen] = useState(false);
 
-  useEffect(() => {
-    const t = setTimeout(() => setStatus('DB ONLINE'), 650);
-    return () => clearTimeout(t);
-  }, []);
+  const status = backendConnected ? 'API // DB ONLINE' : 'SYNCING...';
 
   const p = (n) => String(n).padStart(2, '0');
   const clock = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
@@ -45,7 +41,7 @@ export default function Topbar() {
         <span style={{ color: 'var(--t4)' }}>//</span>
         <span>{dateStr}</span>
         <span style={{ color: 'var(--t4)' }}>//</span>
-        <span style={{ color: status === 'DB ONLINE' ? 'var(--op-green)' : 'var(--amber)', fontWeight: 600, letterSpacing: 1 }}>{status}</span>
+        <span style={{ color: backendConnected ? 'var(--op-green)' : 'var(--amber)', fontWeight: 600, letterSpacing: 1 }}>{status}</span>
       </div>
 
       <div className="topbar-right">
